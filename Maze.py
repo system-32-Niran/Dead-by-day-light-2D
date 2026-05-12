@@ -23,7 +23,7 @@ pygame.init()
 # Maze grid is FIXED across all players (so multiplayer maps are interchangeable).
 # CELL size is computed per-machine so the maze scales to each player's screen.
 COLS = 51   # must be odd
-ROWS = 27   # must be odd
+ROWS = 35   # must be odd (bumped from 27 to use vertical screen space)
 
 PANEL_W = 320
 
@@ -478,7 +478,7 @@ class Game:
         # Borderless window at native resolution → Windows DWM GPU flip
         # presentation (no exclusive fullscreen mode-change, no flicker on
         # Alt-Tab, lower input lag than legacy FULLSCREEN).
-        self.surf  = pygame.display.set_mode((W, H), pygame.FULLSCREEN)
+        self.surf  = pygame.display.set_mode((W, H), pygame.NOFRAME)
         pygame.display.set_caption("VOID MAZE")
         self.clock = pygame.time.Clock()
 
